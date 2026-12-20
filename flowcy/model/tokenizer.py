@@ -79,9 +79,3 @@ class tokenizer():
 
 # problem
 # -- the order of sequence
-#
-
-
-# question
-# - do i just add random embedding in the beginning?
-# - what does the classification token actually contian? the true label?
