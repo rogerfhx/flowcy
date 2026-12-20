@@ -1,2 +1,3 @@
-#
-Protein encoder &rarr; Discrete Flow Matching
+# FlowCy
+
+Discrete flow matching for cytokine design
