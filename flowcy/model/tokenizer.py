@@ -3,8 +3,10 @@ import torch
 # tokenization method: each amino acid in a sequence is consider as one token
 
 VOCAB_SIZE = 29
+MASK_INDEX = 26
+PAD_INDEX = 27
 
-standard_amino_acids = {"Alanine": {"3-letter": "Ala", "1-letter": "A"},
+STANDARD_AMINO_ACID = {"Alanine": {"3-letter": "Ala", "1-letter": "A"},
                         "Arginine": {"3-letter": "Arg", "1-letter": "R"},
                         "Asparagine": {"3-letter": "Asn", "1-letter": "N"},
                         "Aspartic Acid": {"3-letter": "Asp", "1-letter": "D"},
@@ -26,20 +28,20 @@ standard_amino_acids = {"Alanine": {"3-letter": "Ala", "1-letter": "A"},
                         "Valine": {"3-letter": "Val", "1-letter": "V"}}
 
 
-non_standard_amino_acid = {"Asparagine": {"3-letter": "Asx", "1-letter": "B"},
+NON_STANDARD_AMINO_ACID = {"Asparagine": {"3-letter": "Asx", "1-letter": "B"},
                            "Selenocysteine": {"3-letter": "Sec", "1-letter": "U"},
                            "Glutamic acid": {"3-letter": "Glx", "1-letter": "Z"},
                            "Ornithine": {"3-letter": "Orn", "1-letter": "O"},}
 
 
-special_token = {"Seperation": {"3-letter": "Sep"},
+SPECIAL_TOKENS = {"Seperation": {"3-letter": "Sep"},
                  "Unknown": {"3-letter": "Unk", "1-letter": "X"},
                  "Masked": {"3-letter": "Msk"},
                  "Padding": {"3-letter": "Pad"},
                  "Classifcaton": {"3-letter": "Cls"}}
 
 
-tokens = ["A", "R", "N", "D", "C", "Q", "E", "G", "H", "I", 
+TOKENS = ["A", "R", "N", "D", "C", "Q", "E", "G", "H", "I", 
           "L", "K", "M", "F", "P", "S", "T", "W", "Y", "V", 
           "B", "U", "Z", "O", "<SEP>", "<UNK>", "<MSK>", "<PAD>", "<CLS>"]
 
@@ -56,7 +58,7 @@ class tokenizer():
         """
         map token to token ID
         """
-        seq_tokenID = torch.tensor([tokens.index(token) for token in self.binder_seq])
+        seq_tokenID = torch.tensor([TOKENS.index(token) for token in self.binder_seq])
         return seq_tokenID
 
 
@@ -64,7 +66,7 @@ class tokenizer():
         """
         map token ID to token
         """
-        seq = "".join([tokens[i] for i in output])
+        seq = "".join([TOKENS[i] for i in output])
         return seq
 
 
